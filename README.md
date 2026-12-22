@@ -6,7 +6,6 @@ Abre `index.html` en el navegador, o publícalo con GitHub Pages (Settings → P
 
 ## Páginas
 - `index.html`: inicio con videos de fondo, menú desplegable, chat automático y sección Nosotros en partículas.
-- `planeta.html`: versión del inicio con el planeta.
 - `plantillas.html` y `plantilla.html`: galería y vista de plantillas.
 - `empezar.html`: paso a paso para pedir una propuesta.
 - `cuenta.html`: área de clientes (prototipo).

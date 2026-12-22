@@ -736,6 +736,118 @@ dialog button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid
 .gx-rail button.on{border-color:#fff;color:#fff}
 @media (max-width:860px){.gx-fade{background:linear-gradient(0deg,rgba(7,7,10,.96),rgba(7,7,10,.6) 45%,rgba(7,7,10,0) 70%)}.gx-copy{bottom:92px;height:300px}.gx-rail button{font-size:12px}}
 @media (prefers-reduced-motion:reduce){.gx-st{transition:none}}
+
+/* carrusel grande de funciones */
+.sx{background:#fff;padding:clamp(70px,9vw,120px) 0 clamp(50px,6vw,80px);overflow:hidden}
+.sx-top{margin-bottom:clamp(28px,4vw,48px)}
+.sx-view{position:relative}
+.sx-track{display:flex;gap:clamp(14px,2.4vw,40px);transition:transform .8s var(--ease-out);will-change:transform;touch-action:pan-y}
+.sx-s{flex:0 0 min(86vw,1240px);height:clamp(540px,82vh,780px);border-radius:10px;position:relative;overflow:hidden;color:#fff;isolation:isolate;background:#2a2420}
+.sx-s:before{content:"";position:absolute;inset:0;z-index:-2;background:var(--bg) center/cover;transform:scale(1.04);transition:transform 1.6s var(--ease-out)}
+.sx-s:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,12,10,.62),rgba(15,12,10,.28) 38%,rgba(15,12,10,.45))}
+.sx-s.on:before{transform:none}
+.sx-s{opacity:.55;transition:opacity .6s ease}.sx-s.on{opacity:1}
+.sx-tx{position:absolute;left:clamp(22px,2.6vw,36px);top:clamp(22px,3vw,38px);max-width:min(520px,80%)}
+.sx-tx h3{font-family:Fraunces,serif;font-weight:400;font-size:clamp(30px,3.3vw,46px);letter-spacing:-.02em;line-height:1.05}
+.sx-tx p{font-size:clamp(14.5px,1.15vw,17px);line-height:1.4;margin-top:12px;opacity:.92}
+.sx-for{position:absolute;left:clamp(22px,2.6vw,36px);bottom:28px;font-size:13.5px;opacity:.6}
+.sx-go{position:absolute;right:clamp(20px,2.6vw,34px);bottom:22px;width:44px;height:44px;display:grid;place-items:center;color:#fff;border-radius:50%;transition:background-color .2s ease,transform .3s var(--ease-out)}
+.sx-go svg{width:24px;height:24px}
+.sx-go:hover{background:rgba(255,255,255,.14);transform:translateX(3px)}
+.sx-st{position:absolute;left:50%;top:54%;width:min(54%,660px);aspect-ratio:16/10;transform:translate(-50%,-50%)}
+.sx-web{display:block;width:100%;height:100%;object-fit:cover;border-radius:10px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.sx-w{position:absolute;font-family:Archivo,sans-serif;color:#1d1916;opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .8s var(--ease-out);white-space:nowrap}
+.sx-s.on .sx-w{opacity:1;transform:none;transition-delay:.35s}
+.sx-s.on .sx-w+.sx-w{transition-delay:.55s}
+.sx-s.on .sx-w+.sx-w+.sx-w{transition-delay:.75s}
+.sx-card{background:#fff;border-radius:10px;padding:12px 16px;box-shadow:0 16px 40px rgba(0,0,0,.28);font-size:12.5px;display:grid;gap:3px}
+.sx-card b{font-size:14px;font-weight:600}
+.sx-card span{color:#5f5852}
+.sx-pill{background:#4a3b2e;color:#fff;border-radius:99px;padding:13px 24px;font-family:Fraunces,serif;font-size:15px;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.sx-ship{grid-template-columns:auto 1fr auto;align-items:center;gap:12px}
+.sx-ship i{width:14px;height:14px;border-radius:50%;border:4px solid #1d1916}
+.sx-ship div{display:grid;gap:2px}.sx-ship em{font-style:normal;font-weight:600}
+.sx-pay{display:grid;grid-template-columns:repeat(2,auto);gap:6px;background:rgba(255,255,255,.86);backdrop-filter:blur(8px);padding:8px;border-radius:10px;box-shadow:0 16px 40px rgba(0,0,0,.28)}
+.sx-pay span{background:#fff;border-radius:6px;padding:9px 14px;font-size:13px;font-weight:700;text-align:center;border:1px solid #e6e0d8}
+.sx-pay span:nth-child(2){background:#eaf1fb;color:#1b4fa0}.sx-pay span:nth-child(3){background:#2b0a3d;color:#fff}.sx-pay span:nth-child(4){background:#ffe9e6;color:#c8102e}
+.sx-inv{display:grid;grid-template-columns:1.15fr 1fr;gap:6%;background:#fbf6ec;padding:7% 6%;box-sizing:border-box;font-family:Fraunces,serif;color:#2b211b}
+.iv-l{display:flex;flex-direction:column}
+.iv-b{font-family:Archivo,sans-serif;font-weight:500;letter-spacing:.14em;font-size:clamp(11px,1.1vw,15px);line-height:1.1}.iv-b small{display:block;font-size:.7em;letter-spacing:.3em}
+.iv-l h4{font-weight:400;font-size:clamp(18px,2.4vw,34px);line-height:1.05;margin-top:auto;letter-spacing:-.01em}
+.iv-l hr{border:0;border-top:1px solid #6b5848;margin:8% 0 6%}
+.iv-f{display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:Archivo,sans-serif;font-size:clamp(10px,.95vw,13px);flex-wrap:wrap}
+.iv-btn{background:#4b2a1c;color:#fff;border-radius:99px;padding:.9em 1.4em;letter-spacing:.05em;text-transform:uppercase;font-size:.95em}
+.iv-ph{border-radius:4px;background:url(tpl/img/oficina.jpg) center/cover}
+.sx-paid{grid-template-columns:auto auto auto;gap:18px;align-items:center}
+.sx-paid span{color:#1d1916;font-weight:500}.sx-paid em{font-style:normal;background:#dff3e4;color:#1d7a4a;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600}
+.sx-cal{padding:16px 18px}
+.sx-cal b{font-size:19px;font-weight:600;margin-bottom:8px}
+.sx-cal div{display:grid;grid-template-columns:repeat(7,26px);gap:4px 6px;text-align:center;font-size:12px}
+.sx-cal div span{height:26px;display:grid;place-items:center;border-radius:50%;color:#1d1916}
+.sx-cal div span:nth-child(-n+7){font-size:9.5px;color:#9a928a;height:16px}
+.sx-cal .o{color:#b8b0a6!important}.sx-cal .on{background:#1d1916;color:#fff!important}
+.sx-ok{display:flex;align-items:center;gap:10px;background:#fff;border-radius:99px;padding:12px 20px;font-size:14px;font-weight:500;box-shadow:0 16px 40px rgba(0,0,0,.28)}
+.sx-ok svg{width:18px;height:18px;fill:#1d1916}.sx-ok small{color:#5f5852;font-size:13px}
+.sx-msg{max-width:250px;white-space:normal}
+.sx-thumbs{display:flex;gap:8px;background:#fff;padding:8px;border-radius:10px;box-shadow:0 16px 40px rgba(0,0,0,.28)}
+.sx-thumbs i{width:64px;height:64px;border-radius:6px;background:center/cover}
+.sx-st-ph{aspect-ratio:auto;height:82%;width:min(54%,660px)}
+.sx-phone{position:absolute;left:50%;top:0;bottom:0;aspect-ratio:9/19;transform:translateX(-50%);background:#141211;border-radius:34px;padding:9px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.sx-phone .ap{height:100%;border-radius:26px;background:#f4ede3;overflow:hidden;display:flex;flex-direction:column;font-family:Archivo,sans-serif;color:#2b1d14;padding:14px 12px;gap:9px}
+.ap-h{display:flex;justify-content:space-between;align-items:baseline;padding-top:8px}.ap-h b{font-family:Syne,Archivo,sans-serif;font-size:18px;font-weight:800;letter-spacing:-.02em}.ap-h span{font-size:10px;opacity:.7}
+.ap-ph{flex:1 1 auto;min-height:60px;border-radius:14px;background:url(tpl/img/barista.jpg) center/cover}
+.ap-t{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.ap-i{display:flex;align-items:center;gap:8px;background:#fff;border-radius:10px;padding:6px}.ap-i i{width:34px;height:34px;border-radius:7px;background:center/cover;flex:none}.ap-i span{flex:1;font-size:10px;display:grid}.ap-i b{font-size:11px}.ap-i em{font-style:normal;width:22px;height:22px;border-radius:50%;background:#2b1d14;color:#fff;display:grid;place-items:center;font-size:13px}
+.ap-btn{background:#c4501f;color:#fff;border-radius:99px;text-align:center;padding:10px;font-size:11px;font-weight:600}
+.sx-note{max-width:230px;white-space:normal}
+.sx-pts{min-width:200px}.sx-pts .pb{display:block;height:6px;border-radius:9px;background:#eee7df;margin:6px 0 2px}.sx-pts .pb i{display:block;height:100%;width:80%;border-radius:9px;background:#ff4829}
+.sx-ctrl{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:28px}
+.sx-dots{display:flex;gap:6px}
+.sx-dots button{width:7px;height:7px;padding:0;border:0;border-radius:99px;background:rgba(20,18,17,.22);cursor:pointer;transition:width .4s var(--ease-out),background-color .3s ease;position:relative}
+.sx-dots button:after{content:"";position:absolute;inset:-10px -4px}
+.sx-dots button.on{width:32px;background:var(--ink)}
+.sx-play{justify-self:end;width:40px;height:40px;border-radius:50%;border:1px solid rgba(20,18,17,.25);background:none;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.sx-play svg{width:14px;height:14px;fill:currentColor}.sx-play .pl{display:none}.sx-play.paused .pl{display:block}.sx-play.paused .pa{display:none}
+@media (max-width:760px){
+ .sx-s{flex-basis:88vw;height:600px}
+ .sx-st{width:84%;top:58%}
+ .sx-w{transform-origin:center;scale:.78}
+ .sx-st:not(.sx-st-ph) .sx-w:not(:last-child){display:none}
+ .sx-st:not(.sx-st-ph) .sx-w:last-child{left:auto!important;right:-5%!important;top:auto!important;bottom:-16%;transform-origin:right bottom}
+ .sx-st-ph .sx-w[style*="left"]{left:-10%!important}.sx-st-ph .sx-w[style*="right"]{right:-10%!important}
+ .sx-thumbs i{width:48px;height:48px}
+ .sx-st-ph{height:62%;width:84%}
+ .sx-for{bottom:24px;max-width:70%}
+}
+@media (prefers-reduced-motion:reduce){.sx-track,.sx-s,.sx-s:before,.sx-w{transition:none!important}}
+/* rejilla de 4 tarjetas */
+.fc-ph:before{content:"";position:absolute;inset:0;z-index:-2;background:var(--bg) center/cover;transition:transform .8s var(--ease-out)}
+.fc-ph:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,10,9,.7),rgba(12,10,9,.25) 45%,rgba(12,10,9,.4))}
+.fc-ph .vis{z-index:0}
+.fc h3,.fc p,.fc .go{position:relative;z-index:1}
+@media (hover:hover) and (pointer:fine){.fc-ph:hover:before{transform:scale(1.04)}}
+.fc-dz{background:#050505}
+.mi-dz{position:relative;width:86%;height:72%}
+.mi-dz>span{position:absolute;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.dz-ph{left:2%;top:6%;width:46%;height:16%;background:url(tpl/img/libros.jpg) center/cover;border-radius:4px;transform:rotate(-14deg) skewX(8deg)}
+.dz-o{right:14%;top:2%;width:26%;aspect-ratio:1/1.25;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f1d7a8,#c98a5b 45%,#3f6b5c 90%);transform:rotate(-24deg);animation:dzf 6s ease-in-out infinite}
+.dz-ty{right:2%;top:34%;width:44%;background:#1c1c1c;color:#e9e4dc;padding:10px 12px;font-family:Fraunces,serif;font-size:22px;line-height:1.1;transform:rotate(6deg);border-radius:3px}
+.dz-ty small{display:block;font-family:Archivo,sans-serif;font-size:8px;letter-spacing:.2em;opacity:.6;margin-bottom:4px}.dz-ty em{display:block;font-style:normal;font-size:9px;opacity:.7;margin-top:4px}
+.dz-box{right:8%;bottom:0;width:32%;aspect-ratio:1;background:linear-gradient(135deg,#ff7a2f,#a8320a);clip-path:polygon(0 18%,100% 0,100% 82%,0 100%);transform:rotate(-8deg)}
+.dz-pal{left:4%;bottom:4%;display:flex;align-items:center;gap:6px;background:#26282a;color:#fff;padding:9px 11px;border-radius:6px;font-family:Fraunces,serif;font-size:17px;transform:rotate(-4deg)}
+.dz-pal i{width:12px;height:20px;border-radius:2px;display:block}.dz-pal b{font-family:Archivo,sans-serif;font-size:9px;font-weight:500;background:#6b7a6c;border-radius:9px;padding:3px 8px}
+@keyframes dzf{50%{transform:rotate(-18deg) translateY(-8px)}}
+.mi-mail{position:relative;display:grid;place-items:center}
+.ml-ic{width:150px;height:150px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#1d1916;box-shadow:0 0 0 10px rgba(255,255,255,.18),0 24px 50px rgba(0,0,0,.4)}
+.ml-ic svg{width:64px}
+.ml-c{position:absolute;bottom:-64px;left:50%;transform:translateX(-50%);background:#fff;border-radius:8px;padding:10px 14px;display:grid;gap:6px;width:220px;box-shadow:0 16px 36px rgba(0,0,0,.3)}
+.ml-c b{font-size:12px;font-weight:600;color:#1d1916}.ml-c i{height:5px;border-radius:9px;background:#ebe5dd}.ml-c i+i{width:70%}
+@media (min-width:1000px){
+ .fc-grid{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible;max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+ .fc-grid .fc{height:clamp(500px,64vh,600px)}
+ #servicios .fc-ctrl{display:none}
+ .fc-grid .mi-ed{width:84%}
+}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -751,7 +863,7 @@ dialog button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid
     <nav id="menu" aria-label="Principal">
       <div class="mnu"><button class="mt" aria-expanded="false" aria-controls="mp-svc">Servicios<svg class="cv" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="mp mp-svc" id="mp-svc" role="region" aria-label="Servicios"><div class="mgrid"><div class="mcol"><h3>Páginas web</h3><a href="#servicios">Páginas web</a><a href="#servicios">Landing pages</a><a href="plantillas.html?tipo=pay">Tiendas en línea</a><a href="plantillas.html?tipo=res">Reservas y citas</a><a href="plantillas.html?tema=port">Portafolios</a><a href="plantillas.html?tipo=lang">Varios idiomas</a></div><div class="mcol"><h3>Apps</h3><a href="#servicios">Apps web</a><a href="#servicios">Apps para celular</a><a href="cuenta.html">Paneles para tus clientes</a><a href="#servicios">Pagos con tarjeta, PSE y Nequi</a></div><div class="mcol"><h3>Después del lanzamiento</h3><a href="#seguimiento">Mantenimiento mensual</a><a href="#seguridad">Seguridad y copias</a><a href="#servicios">Dominio y correo</a><a href="#seguimiento">Que te encuentren en Google</a></div><a class="mall" href="#servicios">Ver todos los servicios</a></div><div class="mside"><a class="mcard big" href="#crea"><b>Arma tu web en un minuto</b><span>Elige tipo, estilo y color y mira cómo quedaría.</span><img src="img/t-casa.jpg" alt="" loading="lazy"></a><a class="mcard" href="cuenta.html"><b>Área de clientes</b><span>El avance de tu proyecto en un solo lugar.</span></a><a class="mcard" href="empezar.html"><b>Cotiza tu proyecto</b><span>Cuatro preguntas y te enviamos una propuesta.</span></a></div></div></div>
       <div class="mnu"><button class="mt" aria-expanded="false" aria-controls="mp-sol">Soluciones<svg class="cv" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="mp mp-sol" id="mp-sol" role="region" aria-label="Soluciones"><div class="slist"><h3>Soluciones</h3><a href="plantillas.html?tema=rest" data-k="rest" class=on>Restaurantes y cafés</a><a href="plantillas.html?tema=shop" data-k="shop">Tiendas</a><a href="plantillas.html?tema=health" data-k="health">Salud y bienestar</a><a href="plantillas.html?tema=hotel" data-k="hotel">Hotel y turismo</a><a href="plantillas.html?tema=fit" data-k="fit">Deporte</a><a href="plantillas.html?tema=edu" data-k="edu">Educación</a><a href="plantillas.html?tema=serv" data-k="serv">Servicios profesionales</a><a href="plantillas.html?tema=port" data-k="port">Portafolio y marca personal</a></div><div class="sexp"><h3>Explorar</h3><a class="sxt" id="solT" href="plantillas.html?tema=rest"></a><p id="solD"></p><div class="sxc" id="solC"></div></div><img class="simg" id="solI" alt="" loading="lazy"></div></div>
-      <div class="mnu"><button class="mt" aria-expanded="false" aria-controls="mp-res">Recursos<svg class="cv" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="mp mp-res" id="mp-res" role="region" aria-label="Recursos"><div class="rgrid"><h3>Aprende cómo trabajamos</h3><a class="ri" href="#proceso"><b>Cómo trabajamos</b><span>Del primer mensaje al lanzamiento, paso a paso y con fechas.</span></a><a class="ri" href="#seguridad"><b>Seguridad y legal</b><span>Privacidad, términos, cookies y copias de seguridad en regla.</span></a><a class="ri" href="#preguntas"><b>Preguntas frecuentes</b><span>Precios, tiempos, dominio y qué necesitas tener listo.</span></a><a class="ri" href="#nosotros"><b>Nosotros</b><span>Quiénes somos y cómo trabajamos, contado en partículas.</span></a><a class="ri" href="#hecho"><b>Hecho por Génesis</b><span>Diseños de ejemplo para distintos negocios.</span></a><a class="ri" href="planeta.html"><b>Versión Planeta</b><span>Mira el inicio con el planeta y los sitios girando.</span></a></div><div class="rside"><h3>Inspírate</h3><a class="rins" href="plantillas.html"><img src="img/t-tostado.jpg" alt="" loading="lazy"><b>Plantillas nuevas</b><span>18 diseños para empezar y adaptarlos a tu marca.</span></a></div></div></div>
+      <div class="mnu"><button class="mt" aria-expanded="false" aria-controls="mp-res">Recursos<svg class="cv" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="mp mp-res" id="mp-res" role="region" aria-label="Recursos"><div class="rgrid"><h3>Aprende cómo trabajamos</h3><a class="ri" href="#proceso"><b>Cómo trabajamos</b><span>Del primer mensaje al lanzamiento, paso a paso y con fechas.</span></a><a class="ri" href="#seguridad"><b>Seguridad y legal</b><span>Privacidad, términos, cookies y copias de seguridad en regla.</span></a><a class="ri" href="#preguntas"><b>Preguntas frecuentes</b><span>Precios, tiempos, dominio y qué necesitas tener listo.</span></a><a class="ri" href="#nosotros"><b>Nosotros</b><span>Quiénes somos y cómo trabajamos, contado en partículas.</span></a><a class="ri" href="#hecho"><b>Hecho por Génesis</b><span>Diseños de ejemplo para distintos negocios.</span></a><a class="ri" href="#funciones"><b>Lo que puede hacer tu web</b><span>Tiendas, cobros, reservas, portafolios y apps.</span></a></div><div class="rside"><h3>Inspírate</h3><a class="rins" href="plantillas.html"><img src="img/t-tostado.jpg" alt="" loading="lazy"><b>Plantillas nuevas</b><span>18 diseños para empezar y adaptarlos a tu marca.</span></a></div></div></div>
       <a class="m-only mlink" href="cuenta.html">Iniciar sesión</a>
     </nav>
     <div class="nright"><a class="login" href="cuenta.html">Iniciar sesión</a>
@@ -782,25 +894,82 @@ dialog button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid
 </section>
 
 
+<section class="sx" id="funciones" aria-label="Lo que puede hacer tu web">
+  <div class="wrap sx-top"><h2 class="h2">Lo que tu web puede hacer por ti</h2></div>
+  <div class="sx-view" id="sxView">
+   <div class="sx-track" id="sxTrack">
+    <article class="sx-s" style="--bg:url(tpl/img/frutas.jpg)">
+      <div class="sx-tx"><h3>Vende tus productos</h3><p>Catálogo, carrito, pagos en línea y envíos, todo desde tu propia tienda.</p></div>
+      <div class="sx-st">
+        <img class="sx-web" src="img/t-vivo.jpg" alt="Tienda de muestra Mercado Vivo" loading="lazy">
+        <span class="sx-w sx-pill" style="left:-9%;top:38%">Agregar al carrito</span>
+        <div class="sx-w sx-card sx-ship" style="left:-13%;top:64%"><i></i><div><b>Envío en Bogotá</b><span>1 a 2 días hábiles</span></div><em>$8.000</em></div>
+        <div class="sx-w sx-pay" style="right:-12%;top:30%"><span>Tarjeta</span><span>PSE</span><span>Nequi</span><span>Daviplata</span></div>
+      </div>
+      <p class="sx-for">Ideal para: tiendas · mercados · emprendimientos</p>
+      <a class="sx-go" href="plantillas.html?tema=shop" aria-label="Ver plantillas de tienda"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+    </article>
+    <article class="sx-s" style="--bg:url(tpl/img/reunion.jpg)">
+      <div class="sx-tx"><h3>Cobra a tus clientes</h3><p>Envía cotizaciones y cuentas de cobro con tu marca, y recibe el pago en línea.</p></div>
+      <div class="sx-st">
+        <div class="sx-web sx-inv"><div class="iv-l"><b class="iv-b">ÁGORA<small>AGENCIA</small></b><h4>Diseño de marca y página web</h4><hr><div class="iv-f"><span>Total a pagar: $1.200.000</span><span class="iv-btn">Pagar ahora</span></div></div><div class="iv-ph"></div></div>
+        <div class="sx-w sx-card sx-to" style="left:-14%;top:20%"><b>Para</b><span>Cliente de muestra</span><span>cliente@ejemplo.com</span></div>
+        <div class="sx-w sx-card sx-paid" style="right:-13%;top:62%"><span>#0001</span><span>$1.200.000</span><em>Pagado</em></div>
+      </div>
+      <p class="sx-for">Ideal para: agencias · consultores · profesionales</p>
+      <a class="sx-go" href="empezar.html" aria-label="Pedir una propuesta"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+    </article>
+    <article class="sx-s" style="--bg:url(tpl/img/hotel.jpg)">
+      <div class="sx-tx"><h3>Acepta reservas</h3><p>Tus clientes eligen día y hora, pagan si quieres, y a ti te llega el aviso.</p></div>
+      <div class="sx-st">
+        <img class="sx-web" src="img/t-casa.jpg" alt="Web de hotel de muestra Casa Nativa" loading="lazy">
+        <div class="sx-w sx-card sx-cal" style="left:-16%;top:46%"><b>Diciembre</b><div><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span><span class="o">15</span><span class="o">16</span><span class="on">17</span><span>18</span><span>19</span><span>20</span><span>21</span></div></div>
+        <div class="sx-w sx-ok" style="right:-12%;top:70%"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><path d="M4.5 8.2l2.3 2.3 4.7-4.8" fill="none" stroke="#fff" stroke-width="1.7"/></svg>Reserva confirmada <small>3:15 p. m.</small></div>
+      </div>
+      <p class="sx-for">Ideal para: hoteles · consultorios · salones de belleza</p>
+      <a class="sx-go" href="plantillas.html?tema=hotel" aria-label="Ver plantillas de reservas"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+    </article>
+    <article class="sx-s" style="--bg:url(tpl/img/taller.jpg)">
+      <div class="sx-tx"><h3>Muestra tu trabajo</h3><p>Un portafolio con fotos grandes y un formulario para que te pidan cotización.</p></div>
+      <div class="sx-st">
+        <img class="sx-web" src="img/t-roble.jpg" alt="Web de muestra Carpintería Roble" loading="lazy">
+        <div class="sx-w sx-card sx-msg" style="left:-14%;top:58%"><b>Nuevo mensaje</b><span>“Quiero cotizar una mesa de comedor para 6.”</span></div>
+        <div class="sx-w sx-thumbs" style="right:-10%;top:16%"><i style="background-image:url(tpl/img/torno.jpg)"></i><i style="background-image:url(tpl/img/alfarera.jpg)"></i><i style="background-image:url(tpl/img/interior.jpg)"></i></div>
+      </div>
+      <p class="sx-for">Ideal para: carpinteros · fotógrafos · arquitectos</p>
+      <a class="sx-go" href="plantillas.html?tema=port" aria-label="Ver plantillas de portafolio"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+    </article>
+    <article class="sx-s" style="--bg:url(tpl/img/cafeteria.jpg)">
+      <div class="sx-tx"><h3>Tu negocio en una app</h3><p>Una app para iPhone y Android con pedidos, puntos y avisos al celular.</p></div>
+      <div class="sx-st sx-st-ph">
+        <div class="sx-phone"><div class="ap"><div class="ap-h"><b>Tostado</b><span>Hola, Laura</span></div><div class="ap-ph"></div><div class="ap-t">Menú de hoy</div><div class="ap-i"><i style="background-image:url(tpl/img/tostion.jpg)"></i><span><b>Café de origen</b>$7.500</span><em>+</em></div><div class="ap-i"><i style="background-image:url(tpl/img/panadero.jpg)"></i><span><b>Pan de queso</b>$4.000</span><em>+</em></div><div class="ap-btn">Pedir para llevar</div></div></div>
+        <div class="sx-w sx-card sx-note" style="left:-4%;top:22%"><b>Nuevo pedido</b><span>2 cafés y 1 pan de queso · para llevar</span></div>
+        <div class="sx-w sx-card sx-pts" style="right:-2%;top:62%"><b>Tus puntos</b><span class="pb"><i></i></span><span>8 de 10 · próximo café gratis</span></div>
+      </div>
+      <p class="sx-for">Ideal para: cafés · restaurantes · gimnasios</p>
+      <a class="sx-go" href="empezar.html" aria-label="Pedir una app"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+    </article>
+   </div>
+  </div>
+  <div class="wrap sx-ctrl"><span></span><div class="sx-dots" id="sxDots"></div><button class="sx-play" id="sxPlay" aria-label="Pausar"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pa" d="M5 3h2v10H5zM9 3h2v10H9z"/><path class="pl" d="M5 3l8 5-8 5z"/></svg></button></div>
+</section>
+
 <section class="band paper" id="servicios">
   <div class="wrap feat-top">
-    <h2 class="h2">Todo lo que tu negocio necesita en línea</h2>
-    <p>Diseño, tienda, reservas, app y dominio, hechos y cuidados por el mismo equipo.</p>
+    <h2 class="h2">Todo lo que necesitas, con un solo equipo</h2>
+    <p>Diseño, edición, correo y dominio: nosotros lo armamos y te enseñamos a manejarlo.</p>
   </div>
-  <div class="fc-rail" id="fcRail" tabindex="0" aria-label="Servicios">
-    <a class="fc fc-a" href="#crea"><h3>Páginas web</h3><p>Un sitio con tu marca que puedes editar tú mismo: textos, fotos y precios.</p>
+  <div class="fc-rail fc-grid" id="fcRail" tabindex="0" aria-label="Servicios">
+    <a class="fc fc-ph" href="#crea" style="--bg:url(tpl/img/alfarera.jpg)"><h3>Edita tu web</h3><p>Cambia textos, fotos y precios tú mismo, sin saber programar.</p>
       <div class="vis"><div class="mi mi-ed"><div class="ph"></div><span class="tx">Aprende a tu ritmo</span><span class="pal">Aa<i style="background:#f6f0e7"></i><i style="background:#7a3b69"></i><i style="background:#1d1916"></i></span><span class="bt">Inscríbete</span></div></div>
       <svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
-    <a class="fc fc-b" href="#contacto"><h3>Tiendas en línea</h3><p>Catálogo, carrito y pagos con tarjeta, PSE y Nequi.</p>
-      <div class="vis"><div class="mi mi-pay"><div class="pr"><i></i><div><b>Canasta familiar</b><span>$89.000</span></div></div><div class="pm"><span>Tarjeta</span><span>PSE</span><span>Nequi</span></div><div class="pay">Pagar</div></div></div>
+    <a class="fc fc-dz" href="plantillas.html"><h3>Diseño a tu medida</h3><p>Elegimos contigo letras, colores y fotos para que tu marca se vea única.</p>
+      <div class="vis"><div class="mi mi-dz"><span class="dz-ph"></span><span class="dz-o"></span><span class="dz-ty"><small>LETRA</small>Título<em>Así se ve tu texto.</em></span><span class="dz-box"></span><span class="dz-pal">Aa<i style="background:#efe7dc"></i><i style="background:#c9b8a6"></i><i style="background:#3d4a3f"></i><b>Botón</b></span></div></div>
       <svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
-    <a class="fc fc-c" href="#contacto"><h3>Reservas y citas</h3><p>Tus clientes eligen día y hora, y a ti te llega el aviso.</p>
-      <div class="vis"><div class="mi mi-cal"><b>Diciembre</b><div class="g"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span><span class="off">14</span><span class="off">15</span><span>16</span><span class="on">17</span><span>18</span><span>19</span><span class="off">20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span class="off">27</span></div><div class="hrs"><span>9:00</span><span>10:30</span><span>4:00</span></div></div></div>
+    <a class="fc fc-ph" href="#contacto" style="--bg:url(tpl/img/sala.jpg)"><h3>Correo con tu marca</h3><p>Direcciones como hola@tunegocio.co para que tus clientes confíen más.</p>
+      <div class="vis"><div class="mi mi-mail"><span class="ml-ic"><svg viewBox="0 0 48 36" aria-hidden="true"><rect x="2" y="2" width="44" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M4 5l20 15L44 5" fill="none" stroke="#ff4829" stroke-width="3.4"/></svg></span><span class="ml-c"><b>Para: hola@tunegocio.co</b><i></i><i></i></span></div></div>
       <svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
-    <a class="fc fc-d" href="#contacto"><h3>Apps móviles</h3><p>Para iPhone y Android, conectadas a tu web y con avisos al celular.</p>
-      <div class="vis"><div class="mi mi-ph"><div class="sc"><div class="nt"><b>Nueva reserva</b>Mesa para 2 · sábado 7:30 p. m.</div></div></div></div>
-      <svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
-    <a class="fc fc-e" href="#contacto"><h3>Dominio y correo</h3><p>Te ayudamos a elegir tu dirección web y a crear correos con tu marca.</p>
+    <a class="fc fc-ph" href="#contacto" style="--bg:url(tpl/img/flores.jpg)"><h3>Dominio</h3><p>Te ayudamos a elegir tu dirección web: .co, .com o .com.co.</p>
       <div class="vis"><div class="mi mi-dom" id="miDom"><div class="q"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6"/></svg><span><span id="domTx"></span><i class="cur"></i></span></div><span class="tl" data-t=".co">.co</span><span class="tl" data-t=".com">.com</span><span class="tl" data-t=".com.co">.com.co</span><span class="ml" id="domMail">hola@tunegocio.co</span></div></div>
       <svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
   </div>
@@ -1041,7 +1210,7 @@ dialog button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid
     <span>© 2026 Génesis Studio · Bogotá, Colombia</span>
     <nav><a href="#servicios">Servicios</a><a href="#crea">Crea tu web</a><a href="#proceso">Proceso</a><a href="#seguridad">Seguridad</a><a href="#contacto">Contacto</a></nav>
   </div>
-  <div class="wrap credits"><details><summary>Créditos de fotos y videos</summary><ul><li>Videos del inicio y fotos de las plantillas nuevas: <a href="https://mixkit.co/license/#videoFree">Mixkit</a>, licencia gratuita de video (uso comercial permitido)</li><li><a href="https://commons.wikimedia.org/wiki/File:Alex_Jones_2014_(Unsplash).jpg">Tostador de café</a> · Alex Jones · CC0</li><li><a href="https://commons.wikimedia.org/wiki/File:200501-N-LW757-4005_(49890828716).jpg">Consulta odontológica</a> · Navy Medicine · Dominio público</li><li><a href="https://commons.wikimedia.org/wiki/File:Aguacero_desde_Monserrate_1_(8663393502).jpg">Bogotá desde Monserrate</a> · Juan Carlos Pachón · CC BY 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Bed_%26_Nightstand_(49875912823).jpg">Habitación de hotel</a> · Ajay Suresh · CC BY 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Ian_and_Susan_jogging_on_Maunganui_beach_3_(5644495596).jpg">Corredores en la playa</a> · Ronnie Macdonald · CC BY 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:A_woven_basket_filled_with_an_assortment_of_colorful_vegetables.jpg">Canasta de pimentones</a> · Shixart1985 · CC BY 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Breakfast_preparation_with_fruits_vegetables_and_snacks_on_wooden_table.jpg">Frutas y verduras</a> · Shixart1985 · CC BY 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:2018_Oodi,_Central_Library,_Helsinki,_Finland_(45606702064).jpg">Biblioteca Oodi, Helsinki</a> · Ninara · CC BY 2.0</li><li>Imagen de la Tierra: texturas de los ejemplos de three.js.</li></ul><p>Fotos de Wikimedia Commons. Las de las webs de ejemplo se recortaron y se les puso texto encima.</p></details></div>
+  <div class="wrap credits"><details><summary>Créditos de fotos y videos</summary><ul><li>Videos del inicio y fotos de las plantillas nuevas: <a href="https://mixkit.co/license/#videoFree">Mixkit</a>, licencia gratuita de video (uso comercial permitido)</li><li><a href="https://commons.wikimedia.org/wiki/File:Alex_Jones_2014_(Unsplash).jpg">Tostador de café</a> · Alex Jones · CC0</li><li><a href="https://commons.wikimedia.org/wiki/File:200501-N-LW757-4005_(49890828716).jpg">Consulta odontológica</a> · Navy Medicine · Dominio público</li><li><a href="https://commons.wikimedia.org/wiki/File:Aguacero_desde_Monserrate_1_(8663393502).jpg">Bogotá desde Monserrate</a> · Juan Carlos Pachón · CC BY 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Bed_%26_Nightstand_(49875912823).jpg">Habitación de hotel</a> · Ajay Suresh · CC BY 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Ian_and_Susan_jogging_on_Maunganui_beach_3_(5644495596).jpg">Corredores en la playa</a> · Ronnie Macdonald · CC BY 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:A_woven_basket_filled_with_an_assortment_of_colorful_vegetables.jpg">Canasta de pimentones</a> · Shixart1985 · CC BY 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Breakfast_preparation_with_fruits_vegetables_and_snacks_on_wooden_table.jpg">Frutas y verduras</a> · Shixart1985 · CC BY 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:2018_Oodi,_Central_Library,_Helsinki,_Finland_(45606702064).jpg">Biblioteca Oodi, Helsinki</a> · Ninara · CC BY 2.0</li></ul><p>Fotos de Wikimedia Commons. Las de las webs de ejemplo se recortaron y se les puso texto encima.</p></details></div>
 </footer>
 
 
@@ -1215,6 +1384,29 @@ $('#menu').addEventListener('click',e=>{if(e.target.closest('a')){setM(null);nav
   if(!reduce){addEventListener('scroll',upd,{passive:true});upd()}
   mk.addEventListener('click',e=>{const b=e.target.closest('.hb-mk');if(b)location.href='plantilla.html?t='+b.dataset.t});
   (window.introGate||Promise.resolve()).then(()=>document.documentElement.classList.add('ready'));
+}
+/* carrusel grande de funciones */
+{
+  const view=$('#sxView'),track=$('#sxTrack'),sl=[...track.children],dots=$('#sxDots'),play=$('#sxPlay');
+  dots.innerHTML=sl.map((_,i)=>`<button type="button" aria-label="Ir a ${sl[i].querySelector('h3').textContent}"></button>`).join('');
+  const db=[...dots.children];let i=0,tm=0,paused=reduce,hover=false,vis=false;
+  const go=k=>{i=(k+sl.length)%sl.length;const w=sl[0].offsetWidth,g=parseFloat(getComputedStyle(track).columnGap)||20;
+    const x=(view.clientWidth-w)/2-i*(w+g);track.style.transform=`translateX(${x}px)`;
+    sl.forEach((e,j)=>{e.classList.toggle('on',j===i);e.setAttribute('aria-hidden',j!==i);e.querySelectorAll('a').forEach(a=>a.tabIndex=j===i?0:-1)});
+    db.forEach((d,j)=>{d.classList.toggle('on',j===i);d.setAttribute('aria-current',j===i)});arm()};
+  const arm=()=>{clearTimeout(tm);if(!paused&&!hover&&vis)tm=setTimeout(()=>go(i+1),6500)};
+  db.forEach((d,j)=>d.addEventListener('click',()=>go(j)));
+  sl.forEach((e,j)=>e.addEventListener('click',ev=>{if(j!==i){ev.preventDefault();go(j)}}));
+  play.addEventListener('click',()=>{paused=!paused;play.classList.toggle('paused',paused);play.setAttribute('aria-label',paused?'Reproducir':'Pausar');arm()});
+  if(reduce){play.classList.add('paused');play.setAttribute('aria-label','Reproducir')}
+  view.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;arm()}});
+  view.addEventListener('pointerleave',()=>{hover=false;arm()});
+  let x0=null;view.addEventListener('pointerdown',e=>{x0=e.clientX});
+  view.addEventListener('pointerup',e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>50)go(i+(d<0?1:-1))});
+  view.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)});
+  new IntersectionObserver(([e])=>{vis=e.isIntersecting;arm()},{threshold:.35}).observe(view);
+  addEventListener('resize',()=>{track.style.transition='none';go(i);requestAnimationFrame(()=>track.style.transition='')});
+  go(0);
 }
 /* versión B: tarjetas de servicios */
 {

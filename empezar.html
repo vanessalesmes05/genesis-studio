@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empieza tu proyecto — Génesis Studio</title>
+<meta name="claude:search" content="Paso a paso para pedir una cotización a Génesis Studio: tema del negocio, qué debe hacer la web, cómo empezar (a la medida o con plantilla) y datos de contacto con casillas de consentimiento.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Fraunces:opsz,wght@9..144,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<style>
+.wz-top{display:flex;align-items:center;justify-content:space-between;height:68px;padding:0 var(--gut)}
+.wz-top a.x{font-size:14px;text-transform:uppercase;letter-spacing:.02em;text-decoration:none}
+.wz{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:clamp(32px,7vw,120px);padding:clamp(28px,7vh,90px) var(--gut) 80px;max-width:1360px;margin:0 auto;min-height:calc(100svh - 68px)}
+@media (max-width:860px){.wz{grid-template-columns:minmax(0,1fr);gap:28px}}
+.wz-q h1{font-size:clamp(32px,3.6vw,48px)}
+.wz-q p{color:var(--soft);margin-top:12px;max-width:40ch}
+.bar{display:flex;gap:4px;margin-top:28px;width:120px}
+.bar i{flex:1;height:2px;background:#d6d3ce;transition:background-color .4s ease}
+.bar i.on{background:var(--ink)}
+.step{display:none}
+.step.on{display:block;animation:in .5s var(--ease-out)}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+/* paso 1 */
+.srch{position:relative;max-width:520px}
+.srch .q{display:flex;align-items:center;gap:12px;background:var(--bgsoft);border-bottom:1px solid var(--ink);padding:0 16px;height:60px}
+.srch .q svg{width:18px;height:18px;flex:none;color:#666}
+.srch input{flex:1;border:0;background:none;font:inherit;font-size:16px;height:100%;outline:none}
+.srch .list{background:#fff;box-shadow:0 12px 40px rgba(0,0,0,.12);max-height:340px;overflow:auto;padding:10px 0}
+.srch .list small{display:block;padding:6px 26px;font-size:13px;color:var(--soft)}
+.srch .list button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 26px;font-size:16px;color:#4a4744;cursor:pointer}
+.srch .list button:hover,.srch .list button:focus-visible{background:var(--bgsoft);color:var(--ink);outline:none}
+/* paso 2 */
+.goals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:560px){.goals{grid-template-columns:minmax(0,1fr)}}
+.goal{display:flex;align-items:center;gap:14px;background:#f8f7f5;border:1px solid transparent;border-radius:6px;padding:0 18px;min-height:54px;font-size:15px;color:#4a4744;cursor:pointer;transition:border-color .2s ease,background-color .2s ease}
+.goal input{width:17px;height:17px;accent-color:var(--ink);margin:0}
+.goal:has(input:checked){border-color:var(--ink);background:#fff;color:var(--ink)}
+.acts{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+/* paso 3 */
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media (max-width:560px){.ways{grid-template-columns:minmax(0,1fr)}}
+.way{border:1px solid var(--line);border-radius:6px;overflow:hidden;text-align:left;background:#fff;cursor:pointer;padding:0;display:flex;flex-direction:column;text-decoration:none;transition:box-shadow .3s ease,transform .3s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.way:hover{box-shadow:0 18px 40px rgba(0,0,0,.1);transform:translateY(-3px)}}
+.way .im{aspect-ratio:16/8.5;background:#ece6dd center/cover;position:relative;overflow:hidden}
+.way .tx{padding:22px 24px 26px;display:grid;gap:10px}
+.way small{font-size:13px;font-weight:600}
+.way p{color:var(--soft);font-size:15px}
+.way b{display:flex;justify-content:space-between;align-items:center;font-weight:500;font-size:20px;margin-top:10px;letter-spacing:-.02em}
+.way b svg{width:18px;height:18px}
+.im-a{background:linear-gradient(135deg,#d9cbbb,#efe7dd)!important}
+.im-a .w1{position:absolute;left:12%;top:16%;width:62%;height:74%;background:#fff;border-radius:3px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.im-a .w2{position:absolute;left:18%;top:28%;width:26%;height:50%;background:url(img/b-rest.jpg) center/cover;border-radius:2px}
+.im-a .w3{position:absolute;right:8%;bottom:10%;background:#fff;border-radius:4px;padding:10px 14px;font-family:Fraunces,serif;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+/* paso 4 */
+.form{display:grid;gap:16px;max-width:520px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.f2{grid-template-columns:1fr}}
+.chosen{font-size:14px;color:var(--soft);border-left:2px solid var(--ink);padding-left:12px}
+/* listo */
+.done h2{font-size:clamp(30px,3.4vw,44px)}
+.sum{margin-top:24px;display:grid;gap:0;max-width:560px;border-top:1px solid var(--line)}
+.sum div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sum span{color:var(--soft)}
+</style>
+</head>
+<body>
+<header class="wz-top">
+  <a class="brand" href="index.html" aria-label="Génesis Studio, inicio"><svg viewBox="0 0 30 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="10" r="8.5" fill="#ff4829"/></svg>Génesis Studio</a>
+  <a class="x" href="index.html">Salir</a>
+</header>
+<main class="wz">
+  <div class="wz-q">
+    <h1 id="qT" tabindex="-1"></h1>
+    <p id="qP"></p>
+    <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <p class="note" id="qN" style="margin-top:14px"></p>
+  </div>
+  <div>
+    <section class="step" data-s="0" aria-label="Tema de tu negocio">
+      <div class="srch">
+        <label class="q"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6"/></svg><input id="topic" placeholder="Busca el tema de tu negocio" autocomplete="off" aria-controls="topics"></label>
+        <div class="list" id="topics" role="listbox"></div>
+      </div>
+    </section>
+    <section class="step" data-s="1" aria-label="Qué quieres que haga tu web">
+      <div class="goals" id="goals"></div>
+      <div class="acts"><button class="b line" data-back>Atrás</button><button class="b" id="g1">Continuar</button></div>
+    </section>
+    <section class="step" data-s="2" aria-label="Cómo quieres empezar">
+      <div class="ways">
+        <button class="way" id="wCustom"><div class="im im-a"><i class="w1"></i><i class="w2"></i><span class="w3">Tu marca, tu estilo</span></div><div class="tx"><small>Diseño a la medida</small><p>Lo creamos desde cero con tu marca, tus fotos y lo que necesita tu negocio.</p><b>Diseñar desde cero <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></b></div></button>
+        <a class="way" id="wTpl" href="plantillas.html"><div class="im" style="background-image:url(img/d-03.jpg)"></div><div class="tx"><small>A partir de una plantilla</small><p>Eliges uno de nuestros diseños y lo adaptamos a tu marca. Suele ser más rápido.</p><b>Escoger una plantilla <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></b></div></a>
+      </div>
+      <div class="acts"><button class="b line" data-back>Atrás</button></div>
+    </section>
+    <section class="step" data-s="3" aria-label="Tus datos">
+      <form class="form" id="wzForm" novalidate>
+        <p class="chosen" id="chosen" hidden></p>
+        <div class="f2">
+          <label class="fld">Nombre<input id="w-name" autocomplete="name"></label>
+          <label class="fld">Correo<input id="w-mail" type="email" autocomplete="email"></label>
+        </div>
+        <div class="f2">
+          <label class="fld">WhatsApp (opcional)<input id="w-tel" type="tel" autocomplete="tel" placeholder="+57"></label>
+          <label class="fld">País<select id="w-country"><option>Colombia</option><option>México</option><option>Estados Unidos</option><option>España</option><option>Otro</option></select></label>
+        </div>
+        <label class="ck"><input type="checkbox" id="w-t"><span>Acepto los <a href="index.html#seguridad">términos y condiciones</a></span></label>
+        <label class="ck"><input type="checkbox" id="w-p"><span>Autorizo el tratamiento de mis datos según la <a href="index.html#seguridad">política de privacidad</a></span></label>
+        <p class="err" id="wErr" role="alert"></p>
+        <div class="acts" style="margin-top:0"><button type="button" class="b line" data-back>Atrás</button><button class="b" type="submit">Enviar solicitud</button></div>
+        <p class="note">Prototipo: el formulario todavía no envía nada.</p>
+      </form>
+    </section>
+    <section class="step done" data-s="4" aria-label="Solicitud lista">
+      <h2 id="dT"></h2>
+      <p style="color:var(--soft);margin-top:12px;max-width:46ch">En la versión final te escribiremos para agendar una llamada corta. Esto es lo que nos contaste:</p>
+      <div class="sum" id="sum"></div>
+      <div class="acts"><a class="b" href="index.html">Volver al inicio</a><a class="b line" href="plantillas.html">Ver plantillas</a></div>
+      <p class="note" style="margin-top:16px">Prototipo: no se envió ningún dato.</p>
+    </section>
+  </div>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const Q=[
+  ['¿De qué trata tu negocio?','Así te mostramos ejemplos y preguntas que sí aplican.'],
+  ['¿Qué quieres que haga tu web?','Marca todo lo que necesites. Puedes cambiarlo después.'],
+  ['¿Cómo quieres empezar?','Las dos opciones terminan en una web hecha para ti.'],
+  ['¿Cómo te contactamos?','Te enviamos una propuesta con precio y fechas.'],
+  ['','']
+];
+const TOPICS=['Restaurante o café','Tienda','Salud y bienestar','Hotel y turismo','Deporte','Educación','Servicios profesionales','Belleza','Inmobiliaria','Tecnología','Arte y diseño','Fundación u ONG'];
+const GOALS=['Vender productos','Vender servicios','Recibir reservas o citas','Vender cursos en línea','Mostrar mi trabajo','Formulario de contacto','Botón de WhatsApp','Blog o noticias','Membresías','Varios idiomas','Recibir donaciones','Una app para mis clientes'];
+let B={};try{B=JSON.parse(sessionStorage.getItem('gen-brief')||'{}')}catch(e){}
+const save=()=>{try{sessionStorage.setItem('gen-brief',JSON.stringify(B))}catch(e){}};
+let s=0;
+const go=(n,focus=true)=>{s=n;$$('.step').forEach(el=>el.classList.toggle('on',+el.dataset.s===n));
+  $$('.bar i').forEach((b,i)=>b.classList.toggle('on',i===Math.min(n,3)));$('.bar').style.visibility=n>3?'hidden':'';
+  $('#qT').textContent=Q[n][0];$('#qP').textContent=Q[n][1];$('#qN').textContent=n<4?`Paso ${n+1} de 4`:'';
+  if(n===3){$('#chosen').hidden=!B.tpl;if(B.tpl)$('#chosen').textContent='Plantilla elegida: '+B.tpl}
+  if(n===4)fillDone();
+  history.replaceState(null,'','#p'+(n+1));
+  if(focus)(n===0?$('#topic'):$('#qT')).focus({preventScroll:true});scrollTo(0,0)};
+/* paso 1 */
+const list=$('#topics'),topic=$('#topic');
+const drawTopics=()=>{const q=topic.value.trim().toLowerCase();const m=TOPICS.filter(t=>t.toLowerCase().includes(q));
+  list.innerHTML=(q?'':'<small>Temas populares</small>')+m.map(t=>`<button role="option">${t}</button>`).join('')+(q&&!m.some(t=>t.toLowerCase()===q)?`<button role="option" data-own>Usar «${topic.value.trim().replace(/[<>&"]/g,'')}»</button>`:'')};
+topic.addEventListener('input',drawTopics);
+topic.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();list.querySelector('button')?.click()}if(e.key==='ArrowDown'){e.preventDefault();list.querySelector('button')?.focus()}});
+list.addEventListener('keydown',e=>{const b=e.target.closest('button');if(!b)return;if(e.key==='ArrowDown'){e.preventDefault();(b.nextElementSibling||b).focus()}if(e.key==='ArrowUp'){e.preventDefault();const p=b.previousElementSibling;(p&&p.tagName==='BUTTON'?p:topic).focus()}});
+list.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;B.topic=b.dataset.own!==undefined?topic.value.trim():b.textContent;save();go(1)});
+drawTopics();
+/* paso 2 */
+$('#goals').innerHTML=GOALS.map(g=>`<label class="goal"><input type="checkbox" value="${g}">${g}</label>`).join('');
+$('#g1').addEventListener('click',()=>{B.goals=$$('#goals input:checked').map(i=>i.value);save();go(2)});
+/* paso 3 */
+$('#wCustom').addEventListener('click',()=>{B.way='A la medida';delete B.tpl;save();go(3)});
+$('#wTpl').addEventListener('click',()=>{B.way='Con plantilla';save()});
+$$('[data-back]').forEach(b=>b.addEventListener('click',()=>go(Math.max(0,s-1))));
+/* paso 4 */
+$('#wzForm').addEventListener('submit',e=>{e.preventDefault();const err=$('#wErr'),n=$('#w-name'),m=$('#w-mail');
+  if(!n.value.trim()){err.textContent='Escribe tu nombre para poder responderte.';n.focus();return}
+  if(!/^\S+@\S+\.\S+$/.test(m.value)){err.textContent='Revisa el correo: parece incompleto.';m.focus();return}
+  if(!$('#w-t').checked||!$('#w-p').checked){err.textContent='Para enviarlo, marca las dos casillas: términos y tratamiento de datos.';($('#w-t').checked?$('#w-p'):$('#w-t')).focus();return}
+  err.textContent='';B.name=n.value.trim();B.mail=m.value.trim();B.country=$('#w-country').value;save();go(4)});
+const esc=t=>String(t).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+const fillDone=()=>{$('#dT').textContent=`Listo, ${(B.name||'').split(' ')[0]}.`;
+  const rows=[['Negocio',B.topic||'Sin indicar'],['Necesitas',(B.goals||[]).join(', ')||'Sin indicar'],['Cómo empezar',B.way||'Sin indicar']];
+  if(B.tpl)rows.push(['Plantilla',B.tpl]);rows.push(['País',B.country]);
+  $('#sum').innerHTML=rows.map(([a,b])=>`<div><span>${a}</span><b style="font-weight:500">${esc(b)}</b></div>`).join('')};
+/* entrar por un paso concreto (por ejemplo desde una plantilla) */
+const h=+(location.hash.match(/#p(\d)/)||[])[1];
+if(B.goals)$$('#goals input').forEach(i=>i.checked=B.goals.includes(i.value));
+go(h>=1&&h<=4?h-1:0,false);
+</script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Área de clientes — Génesis Studio</title>
+<meta name="claude:search" content="Área de clientes de Génesis Studio (prototipo): iniciar sesión, crear cuenta con casillas de consentimiento y vista de ejemplo del panel del proyecto.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<style>
+.acc{min-height:calc(100svh - 68px);display:grid;place-items:center;padding:40px var(--gut) 60px}
+.box{width:min(100%,800px);display:grid;justify-items:center;gap:36px}
+.mark{width:28px;height:28px;display:block}
+.box h1{font-size:clamp(24px,2.4vw,30px);font-weight:500;letter-spacing:-.02em;text-align:center}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:24px;width:100%;align-items:start}
+.or{align-self:stretch;display:grid;grid-template-rows:1fr auto 1fr;justify-items:center;color:var(--soft);font-size:14px}
+.or:before,.or:after{content:"";width:1px;background:var(--line)}
+.col{display:grid;gap:16px}
+.sso{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border:1px solid var(--ink);border-radius:2px;background:#fff;font-size:15px;font-weight:500;cursor:pointer;width:100%;transition:background-color .2s ease,transform .16s var(--ease-out)}
+.sso:active{transform:scale(.98)}
+@media (hover:hover) and (pointer:fine){.sso:hover{background:var(--bgsoft)}}
+.sso svg{width:20px;height:20px}
+.links{display:flex;gap:20px;justify-content:center;font-size:15px;font-weight:500}
+.links a,.links button{background:none;border:0;padding:0;cursor:pointer;text-decoration:none;font-size:15px;font-weight:500}
+.links a:hover,.links button:hover{text-decoration:underline}
+.small{max-width:44ch;text-align:center;font-size:14px;color:var(--soft)}
+.one{width:min(100%,360px);display:grid;gap:12px}
+.view{display:none;width:100%;justify-items:center;gap:30px}
+.view.on{display:grid;animation:in .45s var(--ease-out)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.msg{font-size:14px;min-height:20px;text-align:center}
+.msg.ok{color:var(--ok)}
+/* panel de ejemplo */
+.dash{width:min(100%,920px);display:grid;gap:22px;text-align:left}
+.dash header{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.dash h2{font-size:clamp(28px,3vw,40px)}
+.dash .tag{font-size:12px;color:var(--soft);border:1px solid var(--line);border-radius:99px;padding:3px 10px}
+.prog{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.prog div{border-top:3px solid #dcd9d4;padding-top:10px;font-size:13px;color:var(--soft)}
+.prog div.ok{border-color:var(--ink);color:var(--ink)}
+.prog div.now{border-color:var(--red);color:var(--ink);font-weight:600}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cards3>div{border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:8px;align-content:start}
+.cards3 b{font-weight:500}
+.cards3 span{font-size:14px;color:var(--soft)}
+.cards3 a{font-size:14px}
+@media (max-width:720px){.two{grid-template-columns:minmax(0,1fr)}.or{grid-template-columns:1fr auto 1fr;grid-template-rows:none;align-items:center;gap:12px}.or:before,.or:after{width:auto;height:1px}.cards3{grid-template-columns:minmax(0,1fr)}.prog{grid-template-columns:repeat(5,minmax(0,1fr))}.prog div{font-size:11px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="index.html" aria-label="Génesis Studio, inicio"><svg viewBox="0 0 30 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="10" r="8.5" fill="#ff4829"/></svg>Génesis Studio</a>
+  <nav><a href="index.html#servicios">Servicios</a><a href="plantillas.html">Plantillas</a><a href="index.html#proceso">Proceso</a><a href="index.html#seguridad">Seguridad</a></nav>
+  <a class="b sm" href="empezar.html">Cotizar proyecto</a>
+</div></header>
+<main class="acc">
+  <div class="box">
+    <!-- iniciar sesión -->
+    <section class="view" id="vIn" aria-labelledby="hIn">
+      <svg class="mark" viewBox="0 0 30 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="10" r="8.5" fill="#ff4829"/></svg>
+      <h1 id="hIn">Inicia sesión en tu área de clientes</h1>
+      <div class="two">
+        <form class="col" id="fIn" novalidate>
+          <label class="fld">Correo electrónico<input id="inMail" type="email" autocomplete="email" placeholder="nombre@ejemplo.com"></label>
+          <label class="fld">Contraseña<span class="pw"><input id="inPw" type="password" autocomplete="current-password" placeholder="Contraseña"><button type="button" class="eye" aria-label="Mostrar contraseña" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1.5 10S4.5 4.5 10 4.5 18.5 10 18.5 10 15.5 15.5 10 15.5 1.5 10 1.5 10z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></button></span></label>
+          <button class="b" id="inBtn" disabled style="margin-top:12px">Iniciar sesión</button>
+          <p class="msg" id="inMsg" role="status"></p>
+        </form>
+        <div class="or" aria-hidden="true"><span>o</span></div>
+        <div class="col">
+          <button class="sso" data-sso><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M18.2 10.2c0-.6-.1-1.2-.2-1.7H10v3.3h4.6a4 4 0 0 1-1.7 2.6v2.1h2.8c1.6-1.5 2.5-3.7 2.5-6.3z" fill="#4285F4"/><path d="M10 18.5c2.3 0 4.2-.8 5.7-2.1l-2.8-2.1c-.8.5-1.8.8-2.9.8-2.2 0-4.1-1.5-4.8-3.6H2.4v2.2A8.5 8.5 0 0 0 10 18.5z" fill="#34A853"/><path d="M5.2 11.5a5 5 0 0 1 0-3.2V6.1H2.4a8.5 8.5 0 0 0 0 7.6z" fill="#FBBC05"/><path d="M10 4.9c1.3 0 2.4.4 3.3 1.3l2.5-2.5A8.5 8.5 0 0 0 2.4 6.1l2.8 2.2C5.9 6.4 7.8 4.9 10 4.9z" fill="#EA4335"/></svg>Continuar con Google</button>
+          <button class="sso" data-sso><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17s-1-.2-1-1.6V11H5V8h4V5.6C9 3.8 10.1 2.5 12.4 2.5c.9 0 1.6.1 1.6.1v2.6h-1.1c-1 0-1.3.5-1.3 1.2V8h2.7l-.4 3H11.6v6z" fill="#1877F2"/></svg>Continuar con Facebook</button>
+          <p class="msg" id="ssoMsg" role="status"></p>
+        </div>
+      </div>
+      <div class="links"><button type="button" id="forgot">¿No puedes iniciar sesión?</button><a href="#crear">Crear una cuenta</a></div>
+      <p class="small">Aquí verás el avance de tu proyecto, tus facturas y tus solicitudes de cambios.</p>
+      <p class="note">Prototipo: todavía no inicia sesión de verdad.</p>
+    </section>
+    <!-- crear cuenta -->
+    <section class="view" id="vUp" aria-labelledby="hUp">
+      <h1 id="hUp">Crea una cuenta</h1>
+      <p class="small">Al crear una cuenta aceptas nuestros <a href="index.html#seguridad">términos y condiciones</a> y autorizas el tratamiento de tus datos según la <a href="index.html#seguridad">política de privacidad</a>. Te lo pedimos con dos casillas separadas.</p>
+      <div class="one" id="upPick">
+        <button class="sso" data-sso><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M18.2 10.2c0-.6-.1-1.2-.2-1.7H10v3.3h4.6a4 4 0 0 1-1.7 2.6v2.1h2.8c1.6-1.5 2.5-3.7 2.5-6.3z" fill="#4285F4"/><path d="M10 18.5c2.3 0 4.2-.8 5.7-2.1l-2.8-2.1c-.8.5-1.8.8-2.9.8-2.2 0-4.1-1.5-4.8-3.6H2.4v2.2A8.5 8.5 0 0 0 10 18.5z" fill="#34A853"/><path d="M5.2 11.5a5 5 0 0 1 0-3.2V6.1H2.4a8.5 8.5 0 0 0 0 7.6z" fill="#FBBC05"/><path d="M10 4.9c1.3 0 2.4.4 3.3 1.3l2.5-2.5A8.5 8.5 0 0 0 2.4 6.1l2.8 2.2C5.9 6.4 7.8 4.9 10 4.9z" fill="#EA4335"/></svg>Continuar con Google</button>
+        <button class="sso" id="withMail"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 5l7 6 7-6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Continuar con correo electrónico</button>
+        <p class="msg" id="ssoMsg2" role="status"></p>
+      </div>
+      <form class="one" id="fUp" hidden novalidate>
+        <label class="fld">Nombre<input id="upName" autocomplete="name"></label>
+        <label class="fld">Correo electrónico<input id="upMail" type="email" autocomplete="email"></label>
+        <label class="fld">Contraseña<span class="pw"><input id="upPw" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres"><button type="button" class="eye" aria-label="Mostrar contraseña" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1.5 10S4.5 4.5 10 4.5 18.5 10 18.5 10 15.5 15.5 10 15.5 1.5 10 1.5 10z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg></button></span></label>
+        <label class="ck"><input type="checkbox" id="upT"><span>Acepto los <a href="index.html#seguridad">términos y condiciones</a></span></label>
+        <label class="ck"><input type="checkbox" id="upP"><span>Autorizo el tratamiento de mis datos según la <a href="index.html#seguridad">política de privacidad</a></span></label>
+        <p class="err" id="upErr" role="alert"></p>
+        <button class="b">Crear cuenta</button>
+      </form>
+      <div class="links"><a href="#entrar">Ya tengo cuenta</a></div>
+      <p class="note">Prototipo: no se crea ninguna cuenta.</p>
+    </section>
+    <!-- panel de ejemplo -->
+    <section class="view" id="vDash" aria-labelledby="hDash">
+      <div class="dash">
+        <header><div><span class="tag">Vista de ejemplo</span><h2 id="hDash" style="margin-top:10px">Hola, <span id="who"></span></h2></div><a class="b line sm" href="#entrar">Salir</a></header>
+        <div>
+          <p style="font-weight:500;margin-bottom:12px">Tu proyecto: cafealtura.co</p>
+          <div class="prog"><div class="ok">Llamada</div><div class="ok">Propuesta</div><div class="ok">Diseño</div><div class="now">Desarrollo</div><div>Lanzamiento</div></div>
+        </div>
+        <div class="cards3">
+          <div><b>Ver el avance</b><span>Enlace privado con la versión de esta semana.</span><a href="index.html#proceso">Abrir avance</a></div>
+          <div><b>Pedir un cambio</b><span>Escríbenos qué quieres ajustar y lo agregamos a la lista.</span><a href="empezar.html#p4">Nueva solicitud</a></div>
+          <div><b>Facturas</b><span>Anticipo pagado. Segundo pago al lanzar.</span><a href="#panel" onclick="return false">Ver facturas</a></div>
+        </div>
+        <p class="note">Datos de ejemplo con la marca ficticia Café Altura.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const views={entrar:'vIn',crear:'vUp',panel:'vDash'};
+const show=()=>{const k=(location.hash.slice(1)||'entrar');const id=views[k]||'vIn';$$('.view').forEach(v=>v.classList.toggle('on',v.id===id));
+  if(id==='vUp'){$('#fUp').hidden=true;$('#upPick').hidden=false}
+  if(id==='vDash')$('#who').textContent=sessionStorage.getItem('gen-who')||'Laura'};
+addEventListener('hashchange',show);show();
+const inOk=()=>$('#inBtn').disabled=!(/^\S+@\S+\.\S+$/.test($('#inMail').value)&&$('#inPw').value.length>0);
+$('#inMail').addEventListener('input',inOk);$('#inPw').addEventListener('input',inOk);
+$('#fIn').addEventListener('submit',e=>{e.preventDefault();const n=$('#inMail').value.split('@')[0];sessionStorage.setItem('gen-who',n.charAt(0).toUpperCase()+n.slice(1));location.hash='panel'});
+$$('.eye').forEach(b=>b.addEventListener('click',()=>{const i=b.previousElementSibling,on=i.type==='password';i.type=on?'text':'password';b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Ocultar contraseña':'Mostrar contraseña')}));
+$$('[data-sso]').forEach(b=>b.addEventListener('click',()=>{const m=b.closest('.view').id==='vIn'?$('#ssoMsg'):$('#ssoMsg2');m.textContent='En la versión final este botón conecta con tu cuenta. En el prototipo no hace nada.'}));
+$('#forgot').addEventListener('click',()=>{$('#inMsg').className='msg';$('#inMsg').textContent='En la versión final te enviaremos un enlace para crear una contraseña nueva.'});
+$('#withMail').addEventListener('click',()=>{$('#upPick').hidden=true;$('#fUp').hidden=false;$('#upName').focus()});
+$('#fUp').addEventListener('submit',e=>{e.preventDefault();const err=$('#upErr');
+  if(!$('#upName').value.trim()){err.textContent='Escribe tu nombre.';$('#upName').focus();return}
+  if(!/^\S+@\S+\.\S+$/.test($('#upMail').value)){err.textContent='Revisa el correo: parece incompleto.';$('#upMail').focus();return}
+  if($('#upPw').value.length<8){err.textContent='La contraseña debe tener al menos 8 caracteres.';$('#upPw').focus();return}
+  if(!$('#upT').checked||!$('#upP').checked){err.textContent='Marca las dos casillas para continuar.';return}
+  sessionStorage.setItem('gen-who',$('#upName').value.trim().split(' ')[0]);location.hash='panel'});
+</script>
+</body>
+</html>

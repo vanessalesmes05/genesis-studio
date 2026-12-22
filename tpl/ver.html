@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vista de plantilla — Génesis Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Cormorant+Garamond:ital,wght@0,400..700;1,400..700&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Instrument+Serif:ital@0;1&family=Italiana&family=Syne:wght@500..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tpl.css">
+<style>html,body{margin:0}</style>
+</head>
+<body>
+<div id="r"></div>
+<script>window.TPL_BASE='';</script>
+<script src="tpl.js"></script>
+<script>
+const BPAL=[['#f6f0e7','#2b211b','#c4552f'],['#ffffff','#121212','#1f3a8a'],['#f3efe9','#1b1a19','#a8483a'],['#fbfaf7','#1d1d1b','#6b7a5e'],['#f4f6fb','#0e1a2b','#1f6fd1'],['#fdf2f0','#2a1513','#e0301e'],['#f7f3fb','#1e1526','#7a3b69'],['#fbfbe8','#23260f','#7d8c22']];
+const Q=new URLSearchParams(location.search);
+const st={t:Q.get('t')||'casa',pal:Q.get('pal'),font:Q.get('font'),name:Q.get('name')||''};
+const draw=()=>{const t=TPL.find(x=>x.s===st.t)||TPL[0];
+  document.getElementById('r').innerHTML=tplHTML(t,{pal:st.pal!==null&&st.pal!==''&&BPAL[+st.pal]||null,font:st.font,name:st.name})};
+addEventListener('message',e=>{if(e.source!==parent||!e.data||e.data.gen!=='tpl')return;Object.assign(st,e.data.st);draw()});
+draw();
+</script>
+</body>
+</html>

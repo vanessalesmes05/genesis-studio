@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plantilla — Génesis Studio</title>
+<meta name="claude:search" content="Vista de una plantilla de ejemplo de Génesis Studio en computador o celular, con paletas de colores, paquetes de fuentes y nombre del negocio que cambian la vista previa en vivo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Fraunces:opsz,wght@9..144,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/bs.css">
+<style>
+body{background:#f7f7f6}
+.tp{display:grid;grid-template-columns:minmax(0,1fr) 460px;min-height:100svh}
+.stage{position:relative;display:flex;flex-direction:column;padding:16px 16px 24px}
+.tbar{display:flex;align-items:center;gap:14px}
+.tbar .back{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 16px;border:1.5px solid var(--ink);background:#fff;text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.tbar .back svg{width:16px;height:16px}
+.dev{display:flex;gap:4px}
+.dev button{width:40px;height:40px;border:0;background:none;display:grid;place-items:center;cursor:pointer;color:#b0aca7;border-radius:6px}
+.dev button[aria-pressed=true]{color:var(--ink)}
+.dev svg{width:20px;height:20px}
+.view{flex:1;display:grid;place-items:center;padding:24px clamp(8px,3vw,60px)}
+.frame{width:100%;max-width:1000px;border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 30px 70px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.05);transition:max-width .6s var(--ease-out),border-radius .6s var(--ease-out)}
+.frame .bar{display:flex;gap:6px;align-items:center;height:26px;padding:0 12px;background:#fff;border-bottom:1px solid #f0efed}
+.frame .bar i{width:7px;height:7px;border-radius:50%;background:#d5d2ce}
+.screen{position:relative;overflow:hidden;aspect-ratio:1200/760}
+.screen>.bs{position:absolute;left:0;top:0;transform-origin:0 0}
+.screen>iframe.bs{border:0;display:block;background:#fff}
+.feat input:disabled{opacity:1}
+.tp.mob .frame{max-width:310px;border-radius:34px;padding:10px;background:#141211}
+.tp.mob .frame .bar{display:none}
+.tp.mob .screen{aspect-ratio:390/780;border-radius:26px}
+.panel{background:#fff;padding:clamp(28px,4vw,56px) clamp(24px,3.4vw,52px);display:grid;align-content:start;gap:34px;border-left:1px solid #efedea;max-height:100svh;overflow:auto;position:sticky;top:0}
+.panel h1{font-size:clamp(40px,4vw,56px);font-weight:500;letter-spacing:-.04em}
+.panel .lead{color:var(--soft);font-size:16px;margin-top:14px;font-weight:500}
+.panel h2{font-size:17px;font-weight:600;letter-spacing:0;margin-bottom:14px}
+.pals,.fonts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.opt span{display:flex;align-items:center;justify-content:center;gap:0;height:72px;border-radius:6px;background:#f1f0ee;border:1px solid transparent;transition:border-color .2s ease,background-color .2s ease}
+.opt input:checked+span{background:#e6e4e1;border-color:#a9a5a0}
+.opt input:focus-visible+span{outline:2px solid var(--red);outline-offset:2px}
+.pals .opt i{width:27px;height:38px;display:block}
+.pals .opt i:first-child{border-radius:4px 0 0 4px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.pals .opt i:last-child{border-radius:0 4px 4px 0}
+.fonts .opt span{flex-direction:column;align-items:flex-start;justify-content:center;padding:0 16px;height:84px}
+.fonts .opt b{font-size:20px;font-weight:400;line-height:1.1}
+.fonts .opt small{font-size:12px;color:var(--soft);margin-top:4px}
+.fld input{background:#f1f0ee}
+.feat{display:flex;flex-wrap:wrap;gap:8px}
+.feat label{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:14px;cursor:pointer}
+.feat input{accent-color:var(--ink);margin:0}
+@media (max-width:980px){
+  .tp{grid-template-columns:minmax(0,1fr)}
+  .stage{position:sticky;top:0;z-index:2;background:#f7f7f6;padding-bottom:8px}
+  .view{padding:12px 0}
+  .tp.mob .frame{max-width:170px;border-radius:22px;padding:6px}.tp.mob .screen{border-radius:17px}
+  .panel{position:static;max-height:none;border-left:0;border-top:1px solid #efedea}
+}
+</style>
+</head>
+<body>
+<main class="tp" id="tp">
+  <div class="stage">
+    <div class="tbar">
+      <a class="back" href="plantillas.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Plantillas</a>
+      <div class="dev" role="group" aria-label="Ver en">
+        <button aria-pressed="true" data-d="d" aria-label="Ver en computador"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 17h6M10 13.5V17" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <button aria-pressed="false" data-d="m" aria-label="Ver en celular"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="2.5" width="8" height="15" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      </div>
+    </div>
+    <div class="view"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><div class="screen" id="screen"></div></div></div>
+  </div>
+  <aside class="panel">
+    <div>
+      <h1 id="tName"></h1>
+      <p class="lead">Cambia colores, fuentes y nombre para ver cómo quedaría. Nosotros la adaptamos del todo a tu marca.</p>
+    </div>
+    <a class="b" id="useIt" href="empezar.html#p4">Cotizar con este diseño</a>
+    <label class="fld">Nombre de tu negocio<input id="bizName" maxlength="28" autocomplete="off"></label>
+    <div><h2>Paletas de colores</h2><div class="pals" id="pals" role="radiogroup" aria-label="Paletas de colores"></div></div>
+    <div><h2>Paquetes de fuentes</h2><div class="fonts" id="fonts" role="radiogroup" aria-label="Paquetes de fuentes"></div></div>
+    <div><h2>Funciones</h2><div class="feat" id="feat"></div></div>
+    <p class="note">Plantilla de ejemplo con una marca ficticia y fotos de uso libre.</p>
+  </aside>
+</main>
+<script src="js/bs.js"></script>
+<script src="tpl/tpl.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const Q=new URLSearchParams(location.search);
+const T=TPL.find(x=>x.s===Q.get('t'))||(Q.has('d')?null:TPL[0]);
+const idx=Math.max(0,Math.min(SPD.length-1,+Q.get('d')||0));
+const D=T?{n:T.n,d:T.d,feat:T.feat}:SPD[idx];
+const st=T?{pal:null,font:null,name:'',dev:'d'}:{type:D.type,style:D.style,color:D.color,feat:[...D.feat],name:'',pal:null,font:null,dev:'d'};
+document.title=D.n+' — Plantilla — Génesis Studio';
+$('#tName').textContent=D.n;$('#bizName').placeholder=D.n;
+if(T)$('#tName').insertAdjacentHTML('afterend',`<p class="lead" style="margin-top:8px;color:var(--ink)">${T.d} · ${TTEMA[T.tema]}</p>`);
+const orig=T?[T.v[0],T.v[2],T.v[1]]:[D.style==='elegante'?'#f6f0e7':D.style==='moderno'?'#0f0f10':D.color,D.color,'#1d1b1a'];
+$('#pals').innerHTML=`<label class="opt"><input type="radio" name="pal" value="" checked aria-label="Colores originales"><span>${orig.map(c=>`<i style="background:${c}"></i>`).join('')}</span></label>`+
+  BPAL.map((p,i)=>`<label class="opt"><input type="radio" name="pal" value="${i}" aria-label="Paleta ${i+1}"><span><i style="background:${p[0]}"></i><i style="background:${p[2]}"></i><i style="background:${p[1]}"></i></span></label>`).join('');
+const FONTS=T?Object.entries(TFONT).map(([k,[l,f]])=>[k,l,`'${f}',serif`,f==='Syne'?'800':'500','100%']):BFONT;
+const of=T?`'${T.v[3]}',serif`:(D.style==='elegante'?'Fraunces,serif':'Archivo,sans-serif');
+$('#fonts').innerHTML=`<label class="opt"><input type="radio" name="font" value="" checked><span><b style="font-family:${of};${!T&&D.style==='audaz'?'font-weight:900;font-stretch:125%':''}">Encabezado</b><small>Original</small></span></label>`+
+  FONTS.map(([k,l,ff,w,fs])=>`<label class="opt"><input type="radio" name="font" value="${k}"><span><b style="font-family:${ff};font-weight:${w};font-stretch:${fs}">Encabezado</b><small>${l}</small></span></label>`).join('');
+$('#feat').innerHTML=BFEAT.map(([k,l])=>`<label><input type="checkbox" value="${k}"${D.feat.includes(k)?' checked':''}>${l}</label>`).join('');
+const scr=$('#screen');let ifr=null;
+const W=()=>st.dev==='m'?390:(T?1280:1200);
+const fit=()=>{const b=scr.firstElementChild;if(!b)return;const k=scr.clientWidth/W();b.style.transform=`scale(${k})`;if(ifr){ifr.style.width=W()+'px';ifr.style.height=(scr.clientHeight/k)+'px'}};
+const send=()=>ifr&&ifr.contentWindow&&ifr.contentWindow.postMessage({gen:'tpl',st:{pal:st.pal===null?'':String(st.pal),font:st.font||'',name:st.name}},'*');
+const draw=(anim=true)=>{const go=()=>{$('#tp').classList.toggle('mob',st.dev==='m');
+    if(T){if(!ifr){ifr=document.createElement('iframe');ifr.className='bs';ifr.title='Vista previa de '+T.n;ifr.src='tpl/ver.html?t='+T.s;ifr.addEventListener('load',send);scr.append(ifr)}else send()}
+    else scr.innerHTML=bsHTML(st,st.dev==='m');fit()};
+  if(!T&&anim&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(go);else go()};
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.name==='pal')st.pal=t.value===''?null:+t.value;
+  else if(t.name==='font')st.font=t.value||null;
+  else if(t.closest('#feat')){if(T)return;st.feat=$$('#feat input:checked').map(i=>i.value)}
+  else return;draw()});
+$('#bizName').addEventListener('input',e=>{st.name=e.target.value;if(T){send();return}const l=scr.querySelector('.bs-logo');if(l)l.textContent=st.name.trim()||D.n});
+$$('.dev button').forEach(b=>b.addEventListener('click',()=>{st.dev=b.dataset.d;$$('.dev button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();requestAnimationFrame(fit);setTimeout(fit,650)}));
+new ResizeObserver(fit).observe(scr);
+if(T){$('#feat').parentElement.querySelector('h2').textContent='Incluye';$$('#feat input').forEach(i=>i.disabled=true)}
+$('#useIt').addEventListener('click',()=>{try{const B=JSON.parse(sessionStorage.getItem('gen-brief')||'{}');
+  const fl=FONTS.find(f=>f[0]===st.font);B.tpl=D.n+(st.pal!==null?' · paleta '+(st.pal+1):'')+(fl?' · fuentes '+fl[1].toLowerCase():'');B.way='Con plantilla';
+  if(!B.topic)B.topic=T?({rest:'Restaurante o café',shop:'Tienda',health:'Salud y bienestar',hotel:'Hotel y turismo',fit:'Deporte',edu:'Educación',serv:'Servicios profesionales',port:'Arte y diseño'})[T.tema]:BT[D.type].t;sessionStorage.setItem('gen-brief',JSON.stringify(B))}catch(e){}});
+draw(false);
+</script>
+</body>
+</html>

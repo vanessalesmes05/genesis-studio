@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plantillas — Génesis Studio</title>
+<meta name="claude:search" content="Galería de plantillas de ejemplo de Génesis Studio con filtros por tipo de función, tema del negocio y estilo, y botón de favorito.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Fraunces:opsz,wght@9..144,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<style>
+.ph{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,6vw,120px);padding:clamp(36px,6vw,80px) var(--gut) clamp(40px,6vw,90px);align-items:start}
+.ph h1{font-size:clamp(44px,6.4vw,96px)}
+.ph p{font-size:17px;max-width:52ch;padding-top:14px}
+@media (max-width:860px){.ph{grid-template-columns:minmax(0,1fr)}}
+.bar2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:0 var(--gut) 30px}
+.bar2 .cnt{font-size:15px;font-weight:500;margin-right:8px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--bgsoft);border:0;border-radius:99px;padding:8px 14px;font-size:15px;cursor:pointer}
+.pill svg{width:10px;height:10px}
+.bar2 .sp{margin-left:auto}
+.bar2 .fbtn{display:none}
+.lay{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(24px,4vw,60px);padding:0 var(--gut) 90px}
+.side{position:sticky;top:88px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;display:grid;gap:30px;padding-right:8px}
+.side h2{font-size:15px;font-weight:600;letter-spacing:0;margin-bottom:12px}
+.side label{display:flex;align-items:center;gap:12px;font-size:15px;color:#3d3a37;padding:5px 0;cursor:pointer}
+.side input{width:17px;height:17px;accent-color:var(--ink);margin:0}
+.side .clr{border:0;background:none;padding:0;font-size:14px;text-decoration:underline;cursor:pointer;justify-self:start;color:var(--soft)}
+.grid h2.gt{font-size:24px;letter-spacing:-.02em;margin-bottom:22px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,40px) clamp(16px,2vw,36px)}
+@media (max-width:1200px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{position:relative;display:block;text-decoration:none}
+.card .sh{position:relative;aspect-ratio:1200/760;border-radius:6px;overflow:hidden;border:1px solid var(--line);background:var(--bgsoft);transition:box-shadow .35s ease,transform .35s var(--ease-out)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.card:hover .sh{box-shadow:0 22px 50px rgba(0,0,0,.18);transform:translateY(-6px)}.card:hover img{transform:scale(1.03)}}
+.card .nm{position:absolute;left:12px;bottom:12px;background:rgba(40,38,36,.72);color:#fff;border-radius:99px;padding:5px 12px;font-size:13px;font-weight:600;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.card .fav{position:absolute;right:12px;bottom:12px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(40,38,36,.62);color:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .16s var(--ease-out)}
+.card .fav:active{transform:scale(.88)}
+.card .fav svg{width:17px;height:17px}
+.card .fav[aria-pressed=true]{background:#fff;color:var(--red)}
+.card .fav[aria-pressed=true] path{fill:currentColor}
+.card .meta{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:14px;color:var(--soft)}
+.card .meta b{color:var(--ink);font-weight:500}
+.card .meta em{font-style:normal;color:var(--red)}
+.empty{padding:60px 0;color:var(--soft)}
+@media (max-width:860px){
+  .lay{grid-template-columns:minmax(0,1fr)}
+  .side{position:fixed;inset:auto 0 0 0;top:auto;max-height:78vh;background:#fff;z-index:30;padding:24px var(--gut) 90px;box-shadow:0 -20px 50px rgba(0,0,0,.18);border-radius:16px 16px 0 0;transform:translateY(105%);transition:transform .45s var(--ease-out)}
+  .side.open{transform:none}
+  .side .done{position:fixed;left:var(--gut);right:var(--gut);bottom:20px}
+  .bar2 .fbtn{display:inline-flex}
+  .cards{grid-template-columns:minmax(0,1fr)}
+}
+@media (min-width:861px){.side .done{display:none}}
+</style>
+</head>
+<body>
+<header class="top" id="top"><div class="in">
+  <a class="brand" href="index.html" aria-label="Génesis Studio, inicio"><svg viewBox="0 0 30 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="10" r="8.5" fill="#ff4829"/></svg>Génesis Studio</a>
+  <nav><a href="index.html#servicios">Servicios</a><a href="plantillas.html" aria-current="page">Plantillas</a><a href="index.html#proceso">Proceso</a><a href="index.html#seguridad">Seguridad</a></nav>
+  <a class="login" href="cuenta.html">Iniciar sesión</a>
+  <a class="b sm" href="empezar.html">Cotizar proyecto</a>
+</div></header>
+<main>
+  <section class="ph">
+    <h1>Elige un diseño y lo hacemos tuyo</h1>
+    <p>Si necesitas una tienda, un sitio con reservas o una página para tu negocio, puedes partir de una de estas plantillas. Cambiamos colores, fuentes, fotos y textos para que se vea como tu marca.</p>
+  </section>
+  <div class="bar2">
+    <span class="cnt" id="cnt"></span>
+    <span id="pills" style="display:contents"></span>
+    <button class="b line sm fbtn" id="fOpen" aria-controls="side" aria-expanded="false">Filtros</button>
+    <a class="b line sm sp" href="empezar.html">Diseño a la medida</a>
+  </div>
+  <div class="lay">
+    <aside class="side" id="side" aria-label="Filtros"></aside>
+    <section class="grid" aria-live="polite">
+      <h2 class="gt" id="gt"></h2>
+      <div class="cards" id="cards"></div>
+      <p class="note" style="margin-top:30px">Diseños de ejemplo con marcas ficticias y fotos de uso libre.</p>
+    </section>
+  </div>
+</main>
+<script src="js/bs.js"></script>
+<script src="tpl/tpl.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const FIL=[
+  ['tipo','Tipo',[['pay','Tienda en línea'],['res','Reservas o citas'],['wa','Botón de WhatsApp'],['lang','Varios idiomas']]],
+  ['tema','Tema',Object.entries(TTEMA)],
+  ['estilo','Estilo',Object.entries(TEST)]
+];
+const P=new URLSearchParams(location.search);
+const sel={tipo:new Set(P.getAll('tipo')),tema:new Set(P.getAll('tema')),estilo:new Set(P.getAll('estilo'))};
+/* si viene del paso a paso, filtra por su tema */
+try{const B=JSON.parse(sessionStorage.getItem('gen-brief')||'{}');const map={'Restaurante o café':'rest','Tienda':'shop','Salud y bienestar':'health','Hotel y turismo':'hotel','Deporte':'fit','Educación':'edu','Servicios profesionales':'serv','Arte y diseño':'port'};
+  if(!location.search&&map[B.topic])sel.tema.add(map[B.topic])}catch(e){}
+let favs=new Set();try{favs=new Set(JSON.parse(localStorage.getItem('gen-favs')||'[]').map(String))}catch(e){}
+/* plantillas editoriales primero, luego las del armador */
+const ALL=[...TPL.map(t=>({k:'t-'+t.s,n:t.n,tema:t.tema,est:t.est,feat:t.feat,img:'img/t-'+t.s+'.jpg',href:'plantilla.html?t='+t.s,nu:1})),
+  ...SPD.map((d,i)=>({k:String(i),n:d.n,tema:d.type,est:d.style,feat:d.feat,img:'img/d-'+String(i).padStart(2,'0')+'.jpg',href:'plantilla.html?d='+i}))];
+const side=$('#side');
+side.innerHTML=FIL.map(([k,t,opts])=>`<div><h2>${t}</h2>${opts.map(([v,l])=>`<label><input type="checkbox" data-k="${k}" value="${v}">${l}</label>`).join('')}</div>`).join('')+'<button class="clr" id="clr">Quitar filtros</button><button class="b done" id="fDone">Ver resultados</button>';
+const label=(k,v)=>FIL.find(f=>f[0]===k)[2].find(o=>o[0]===v)[1];
+const draw=()=>{
+  $$('#side input').forEach(i=>i.checked=sel[i.dataset.k].has(i.value));
+  const list=ALL.filter(d=>(!sel.tema.size||sel.tema.has(d.tema))&&(!sel.estilo.size||sel.estilo.has(d.est))&&(!sel.tipo.size||[...sel.tipo].every(t=>d.feat.includes(t))));
+  $('#cnt').textContent=list.length+(list.length===1?' resultado':' resultados');
+  $('#pills').innerHTML=Object.entries(sel).flatMap(([k,set])=>[...set].map(v=>`<button class="pill" data-k="${k}" data-v="${v}" aria-label="Quitar filtro ${label(k,v)}">${label(k,v)} <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1l8 8M9 1L1 9" stroke="currentColor" stroke-width="1.4"/></svg></button>`)).join('');
+  $('#gt').textContent=Object.values(sel).some(s=>s.size)?`Plantillas que coinciden (${list.length})`:'Todas las plantillas';
+  $('#cards').innerHTML=list.length?list.map(d=>`<a class="card" href="${d.href}"><div class="sh"><img src="${d.img}" alt="Plantilla ${d.n}" loading="lazy"><span class="nm">${d.n}</span><button class="fav" data-i="${d.k}" aria-label="Guardar ${d.n} en favoritos" aria-pressed="${favs.has(d.k)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17s-6.5-4-6.5-8.6A3.6 3.6 0 0 1 10 6a3.6 3.6 0 0 1 6.5 2.4C16.5 13 10 17 10 17z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div><div class="meta"><b>${TTEMA[d.tema]}</b><span>${d.nu?'<em>Nueva</em> · ':''}${TEST[d.est]}</span></div></a>`).join(''):'<p class="empty">Ninguna plantilla tiene todo eso junto. Quita un filtro o pide un <a href="empezar.html">diseño a la medida</a>.</p>';
+  const q=new URLSearchParams();Object.entries(sel).forEach(([k,s])=>s.forEach(v=>q.append(k,v)));history.replaceState(null,'',q.toString()?'?'+q:location.pathname);
+};
+side.addEventListener('change',e=>{const i=e.target;if(!i.dataset.k)return;i.checked?sel[i.dataset.k].add(i.value):sel[i.dataset.k].delete(i.value);draw()});
+$('#clr').addEventListener('click',()=>{Object.values(sel).forEach(s=>s.clear());draw()});
+$('#pills').addEventListener('click',e=>{const b=e.target.closest('.pill');if(!b)return;sel[b.dataset.k].delete(b.dataset.v);draw()});
+$('#cards').addEventListener('click',e=>{const f=e.target.closest('.fav');if(!f)return;e.preventDefault();const i=f.dataset.i;favs.has(i)?favs.delete(i):favs.add(i);f.setAttribute('aria-pressed',favs.has(i));try{localStorage.setItem('gen-favs',JSON.stringify([...favs]))}catch(e){}});
+const openF=o=>{side.classList.toggle('open',o);$('#fOpen').setAttribute('aria-expanded',o)};
+$('#fOpen').addEventListener('click',()=>openF(true));$('#fDone').addEventListener('click',()=>openF(false));
+addEventListener('scroll',()=>$('#top').classList.toggle('line',scrollY>10),{passive:true});
+draw();
+</script>
+</body>
+</html>
